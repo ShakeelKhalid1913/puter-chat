@@ -2,8 +2,8 @@
   "name": "puter-chat",
   "private": true,
   "version": "1.0.0",
+  "description": "Multi-model AI chat and image generation with Puter.js — no API keys",
   "type": "module",
-  "description": "React chat and image app powered by Puter.js — no API keys, no backend",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

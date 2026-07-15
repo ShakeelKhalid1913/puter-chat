@@ -1,16 +1,16 @@
 # Puter Chat
 
-A React chat + image app powered by [Puter.js](https://docs.puter.com/). Talk to hundreds of free AI models, generate images, and attach files — **no API keys, no backend, no cost to you as the developer**.
+Multi-model AI chat and image generation in the browser — powered by [Puter.js](https://docs.puter.com/). No API keys, no backend, no developer bill.
 
-Users sign in with their own [Puter](https://puter.com) account. Usage is billed to them (User-Pays), so you can host this publicly without sharing secrets.
+Sign in with Puter, pick a model, and chat or generate images. Usage is covered by each visitor’s Puter account (User-Pays).
 
 ## Features
 
-- **Chat** — stream replies from Claude, GPT, Gemini, Grok, DeepSeek, Llama, OpenRouter models, and more
-- **Image mode** — generate with Nano Banana, GPT Image, FLUX, OpenRouter image models, and others (auto-filtered by model name)
-- **File attachments** — images/videos for vision; PDF/DOC/TXT uploaded via Puter FS for document analysis
-- **Markdown + math** — GFM, code blocks, and LaTeX (`\(…\)`, `\[…\]`) rendered with KaTeX
-- **Live model list** — from `puter.ai.listModels()`, with search and provider filters
+- **Chat** — Stream replies from Claude, GPT, Gemini, Grok, DeepSeek, OpenRouter, and 400+ other models
+- **Image** — Generate with Nano Banana, GPT Image, FLUX, and other models whose name/id looks like image generation (including OpenRouter `gpt-image-*`)
+- **Files** — Attach images, videos, or documents (PDF/DOC/TXT) for vision and file analysis
+- **Markdown + math** — GFM and KaTeX (`\[...\]`, `$...$`) in assistant replies
+- **Safe to publish** — No secrets; frontend-only against the user’s own Puter account
 
 ## Quick start
 
@@ -19,47 +19,38 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (usually `http://localhost:5173`). The first AI call opens Puter sign-in in the browser.
+Open the URL Vite prints (usually `http://localhost:5173`). The first AI call opens Puter sign-in.
 
-### Scripts
-
-| Command        | Description              |
-| -------------- | ------------------------ |
-| `npm run dev`  | Local development server |
-| `npm run build`| Production build → `dist`|
-| `npm run preview` | Preview the production build |
+```bash
+npm run build    # production build → dist/
+npm run preview  # preview the build locally
+```
 
 ## How it works
 
-| Mode  | API | Notes |
-| ----- | --- | ----- |
-| Chat  | `puter.ai.chat(messages, { stream: true })` | Multi-turn history; image chunks shown when models return them |
-| Image | `puter.ai.txt2img({ prompt, model })` | Used for Nano Banana, GPT Image, FLUX, etc. Gemini image-chat models use `chat()` instead |
+| Mode | API |
+|------|-----|
+| Chat | `puter.ai.chat(messages, { model, stream: true })` |
+| Image (most models) | `puter.ai.txt2img({ prompt, model })` |
+| Image (Gemini image chat) | `puter.ai.chat(..., { image_config })` + stream `part.image` |
+| Documents | `puter.fs.write` then `{ type: "file", puter_path }` |
 
-Puter’s User-Pays model means **you never store provider keys**. Each visitor pays from their own Puter allowance.
+Puter’s **User-Pays** model means each visitor uses their own allowance. You as the app host don’t pay for their AI usage.
 
 ## Deploy
 
-Build static assets and host anywhere (GitHub Pages, Vercel, Netlify, Cloudflare Pages):
+Static hosting works (GitHub Pages, Vercel, Netlify, Cloudflare Pages):
 
 ```bash
 npm run build
 ```
 
-Serve the `dist/` folder. No environment variables required.
-
-## Security
-
-Safe to publish as a **public** repo:
-
-- No API keys or `.env` secrets in the project
-- AI calls run in the user’s browser against **their** Puter account
-- Do not add a shared backend key later — that would create billing/abuse risk for you
+Point the host at `dist/`. HTTPS helps Puter auth popups work reliably. No environment variables required.
 
 ## Stack
 
-- [Vite](https://vite.dev/) + [React](https://react.dev/)
-- [`@heyputer/puter.js`](https://docs.puter.com/)
+- Vite + React 19
+- [`@heyputer/puter.js`](https://www.npmjs.com/package/@heyputer/puter.js)
 - `react-markdown`, `remark-gfm`, `remark-math`, `rehype-katex`
 
 ## License
